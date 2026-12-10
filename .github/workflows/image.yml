@@ -1,4 +1,4 @@
-name: Test ubicloud image
+name: This is workflow name
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    name: ${{matrix.runs-on}}
+    name: Job name - ${{matrix.runs-on}}
     runs-on: ${{matrix.runs-on}}
     strategy:
       fail-fast: false
@@ -55,7 +55,7 @@ jobs:
       - uses: ubicloud/ssh-runner@v2
         with:
           public-ssh-key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGgODtzXV0uwidXcSq2EjlkXAu3mG/t81Pa+kqeMSQ3i enes@ubicloud.com"
-          wait-minutes: 1440
+          wait-minutes: 4
       # Metadata checks
       - run: uname -mr
       - run: curl -4 ifconfig.me
