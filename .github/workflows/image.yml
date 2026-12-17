@@ -2,7 +2,6 @@ name: This is workflow name
 
 on:
   push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -14,9 +13,6 @@ jobs:
       matrix:
         runs-on:
           # - ubicloud-standard-2-ubuntu-2204
-          - ubicloud-standard-2-ubuntu-2404
-          - ubicloud-standard-2-ubuntu-2404
-          - ubicloud-standard-2-ubuntu-2404
           - ubicloud-standard-2-ubuntu-2404
           # - ubicloud-standard-2-ubuntu-2604
           # - ubicloud-standard-2-ubuntu-2404
@@ -55,31 +51,10 @@ jobs:
       - uses: ubicloud/ssh-runner@v2
         with:
           public-ssh-key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGgODtzXV0uwidXcSq2EjlkXAu3mG/t81Pa+kqeMSQ3i enes@ubicloud.com"
-          wait-minutes: 4
+          wait-minutes: 1
       # Metadata checks
-      - run: uname -mr
-      - run: curl -4 ifconfig.me
-      - run: curl -6 ifconfig.me
-      - run: curl -4 ipinfo.io
-      - run: lsb_release -a
-      - run: echo $PATH
-      - run: printenv
-      - run: df -Th
-      - run: free -h
-      - run: cat /proc/meminfo
-      - run: swapon -s
-      - run: cat /proc/swaps
-      - run: sudo cat /etc/apt/apt-mirrors.txt
-      - run: sudo dpkg -l kmod
-      - run: sudo apt-get update
-      - run: sudo apt-get install -y curl jq lshw lsscsi smartmontools hdparm
-      - run: psql --version
-      - run: sudo journalctl -u systemd-networkd -o short-monotonic
-      - continue-on-error: true
-        run: curl https://dv-g3b-emudhra.we-have-a-problem.com/
-      - continue-on-error: true
-        run: curl https://dv-g3b-aaa-emudhra.we-have-a-problem.com/
-      # - uses: crazy-max/ghaction-dump-context@v2
+      - run: sudo apt-get install -y stress-ng
+      - run: stress-ng --vm 6 --vm-bytes 120% --vm-keep --timeout 120s || true
 
       # # Ubicloud file checks
       # - run: cat /home/runner/actions-runner/start-hook.sh
